@@ -1,0 +1,12 @@
+{
+  "name": "morrowkind",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix apps/studio start",
+    "web": "npm --prefix apps/studio run web",
+    "typecheck": "npm --prefix apps/studio run typecheck",
+    "lint": "npm --prefix apps/studio run lint",
+    "test": "npm --prefix apps/studio test"
+  },
+  "engines": { "node": ">=22.13.0" }
+}

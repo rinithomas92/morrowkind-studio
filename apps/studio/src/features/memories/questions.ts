@@ -1,0 +1,19 @@
+import type { Language } from "../../domain/models";
+
+export const memoryQuestions: Record<Language, readonly string[]> = {
+  English: [
+    "Where does this memory begin?",
+    "Who was there with you?",
+    "What small detail do you still remember?",
+  ],
+  हिन्दी: [
+    "यह याद कहाँ से शुरू होती है?",
+    "उस समय आपके साथ कौन था?",
+    "कौन-सी छोटी बात आपको आज भी याद है?",
+  ],
+  मराठी: [
+    "ही आठवण कुठून सुरू होते?",
+    "त्या वेळी तुमच्यासोबत कोण होते?",
+    "कोणती छोटी गोष्ट तुम्हाला आजही आठवते?",
+  ],
+};

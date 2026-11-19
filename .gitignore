@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+dist-native/
+tmp/
+test-results/
+.env*
+!.env.example
+*.tsbuildinfo
