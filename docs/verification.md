@@ -1,4 +1,20 @@
-# Verification report — 20 November 2026
+# Verification report — 1 December 2026
+
+Updated scope: guided creation, PDF source review, written-plan approval, targeted corrections, personal templates and Malayalam interviews.
+
+- 21 tests across three files pass, including legacy data loading, source fidelity, creative-addition gates, permission records, 360-shot/60-minute planning, exact budget parsing and independent preset copies.
+- Strict TypeScript, ESLint (zero warnings) and formatting checks pass. Expo SDK 58.1.0, Crypto 58.0.9 and Router 58.0.33 pass `expo install --check` after compatibility updates.
+- Web and Android/iOS Hermes exports complete. Native devices are not tested.
+- Headless Edge verifies actual local two-page PDF import, extracted text and page references, page review, runtime-shortfall resolution, approval, correction of one scene with the other scene still approved, explicit creative-addition approval, personal-template saving, exact budget persistence and reload.
+- An image-only PDF produces the scanned-page recovery message and disables page confirmation until corrected.
+- A 390×844 mobile viewport has no horizontal overflow. Malayalam interview text reaches the saved story intact. No browser runtime errors were captured.
+- Browser verification uses a same-origin static server with SPA fallback and correct `.mjs` MIME types. PDF worker and font assets must be deployed with the app.
+- Dependency audit: the newly reported critical `cross-spawn` advisory was resolved with a compatible update. Three moderate Expo/fingerprint/minimatch entries remain. No high or critical entries remain in the checked dependency tree.
+- No live GPT/Grok jobs, payment, cloud-account isolation, film generation, OCR, media upload or production cost claims are validated by these tests.
+
+The previous baseline report is retained below for history.
+
+## Baseline — 20 November 2026
 
 Story: choose a sample template, personalise an independent draft, approve a storyboard scene, edit another scene, save on the device, reload, and restore a previous version.
 

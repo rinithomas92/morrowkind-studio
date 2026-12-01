@@ -1,6 +1,11 @@
 import type { Language } from "../../domain/models";
 
 export const memoryQuestions: Record<Language, readonly string[]> = {
+  മലയാളം: [
+    "ഈ ഓർമ്മ എവിടെ നിന്നാണ് തുടങ്ങുന്നത്?",
+    "അന്ന് നിങ്ങളുടെ കൂടെ ആരായിരുന്നു?",
+    "ഇന്നും ഓർമ്മയിലുള്ള ചെറിയ കാര്യം എന്താണ്?",
+  ],
   English: [
     "Where does this memory begin?",
     "Who was there with you?",

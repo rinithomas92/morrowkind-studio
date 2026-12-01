@@ -1,5 +1,19 @@
 # Architecture and engineering review
 
+Updated 1 December 2026 against the consolidated product requirements dated 29 November 2026. This update extends the local planning product; it does not claim the connected-pilot or one-hour release milestones are complete.
+
+## Decision: guided, source-aware planning
+
+Story, People, Preview and Film separate narrative input, personal reference notes, written review and production readiness. Simple mode has no required prompt field or model selector. Advanced mode retains the shot controls. The creation mode is a UI preference; it does not change the underlying story records.
+
+PDF.js is lazy-loaded only by the web document adapter. Its worker and fonts are copied from the pinned package during installation/build preparation and served from the same origin, with no external CDN. The adapter validates extensions/header/size and enforces 50 pages, 20,000 characters per page, 100,000 extracted characters total and a 30-second extraction timeout. It never opens PDF links or executes embedded scripts. There is no OCR; blank/scanned pages require correction before approval. Native builds use an explicit text-paste fallback instead of importing browser PDF code.
+
+The local planner is extractive: it partitions existing text into bounded scene descriptions and retains page/excerpt references. It never pads a short source to the requested runtime or interprets the source as tool instructions. This is intentionally labelled separately from the future GPT screenplay adapter.
+
+Whole-plan approval requires reviewed sources, valid source links or approved adaptations, reviewed scenes, recorded people permissions and matching planned/requested runtime. Every edit through the editor clears whole-plan approval. Targeted replacements save a recovery snapshot and clear only the affected scene's approval. Version restore clears whole-plan approval. No local approval authorises spending or implies a generated sample exists.
+
+Budget preferences use validated integer paise and default to unset. There is no production quote, reservation or charge. Backend transactional spending caps and idempotent job execution remain a separate implementation. Personal templates are independent copies (latest 50), with scene/plan approvals and real-person permission status cleared when reused. Existing persisted v1 records remain readable through additive optional fields and a default empty preset collection.
+
 ## Decision: one React Native client
 
 Use Expo SDK 58, TypeScript strict checking and Expo Router for a shared mobile/web studio. This follows the user's stack choice. No separate Next.js application is introduced. Routes compose feature components; domain transformations remain pure and testable. Zod validates stored data and domain changes at runtime.

@@ -1,5 +1,6 @@
-import type { Project, Scene, Story, Template } from "./models";
+import type { Project, Scene, Story, Template, Preset } from "./models";
 import { storySchema } from "./models";
+import { defaultBrief } from "./planning";
 
 // IDs are supplied by the application layer, keeping business logic deterministic.
 export function createProject(
@@ -30,7 +31,18 @@ export function createProject(
           version: template.version,
         }
       : null,
-    story,
+    story: {
+      ...story,
+      brief: story.brief ?? {
+        ...defaultBrief,
+        targetSeconds: template
+          ? Math.max(
+              15,
+              story.scenes.reduce((sum, scene) => sum + scene.duration, 0),
+            )
+          : 60,
+      },
+    },
     versions: [],
   };
 }
@@ -52,6 +64,29 @@ export function updateScene(
       scene.id === id ? { ...scene, ...patch } : scene,
     ),
   });
+}
+
+export function createFromPreset(
+  id: string,
+  now: string,
+  preset: Preset,
+): Project {
+  const project = createProject(id, now);
+  project.story = storySchema.parse(preset.story);
+  project.story.planApproval = undefined;
+  project.story.scenes = project.story.scenes.map((scene) => ({
+    ...scene,
+    approved: false,
+    additionApproved: false,
+  }));
+  project.story.people = project.story.people?.map((person) => ({
+    ...person,
+    permission:
+      person.permission === "Fictional character"
+        ? person.permission
+        : "Not recorded",
+  }));
+  return project;
 }
 
 export function moveScene(story: Story, id: string, direction: -1 | 1): Story {
@@ -84,7 +119,7 @@ export function restoreVersion(
   if (!version) throw new Error("The selected version is no longer available.");
   return {
     ...checkpoint(project, backupId, now),
-    story: storySchema.parse(version.story),
+    story: { ...storySchema.parse(version.story), planApproval: undefined },
   };
 }
 
@@ -99,6 +134,9 @@ export function updateDefaults(
     "style",
     "language",
     "aspectRatio",
+    "brief",
+    "people",
+    "sourceDocument",
   ].some(
     (key) =>
       key in patch &&

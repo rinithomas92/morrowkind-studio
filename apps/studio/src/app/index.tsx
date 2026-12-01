@@ -5,13 +5,18 @@ import { templates, categories } from "../features/templates/catalogue";
 import { TemplateCard } from "../features/templates/TemplateCard";
 import { useStudio } from "../state/StudioProvider";
 import { Screen } from "../ui/Screen";
-import { Button, Chip, Field } from "../ui/components";
+import { Button, Chip, Choice, Field } from "../ui/components";
+import { matchesTemplate } from "../features/templates/discovery";
 import { colors, layout, serif } from "../ui/theme";
 
 export default function Discover() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All stories");
   const [savedOnly, setSavedOnly] = useState(false);
+  const [recentOnly, setRecentOnly] = useState(false);
+  const [region, setRegion] = useState("Any region");
+  const [style, setStyle] = useState("Any style");
+  const [duration, setDuration] = useState("Any length");
   const { library } = useStudio();
   const { width } = useWindowDimensions();
   const contentWidth = Math.min(width, 1280) - (width < 600 ? 40 : 64);
@@ -19,11 +24,12 @@ export default function Discover() {
   const cardWidth = (contentWidth - (columns - 1) * 20) / columns;
   const filtered = templates.filter(
     (template) =>
-      (category === "All stories" || template.category === category) &&
-      (!savedOnly || library.favourites.includes(template.id)) &&
-      `${template.story.title} ${template.story.synopsis} ${template.tags.join(" ")}`
-        .toLocaleLowerCase()
-        .includes(query.toLocaleLowerCase().trim()),
+      matchesTemplate(template, { query, category, region, style, duration }) &&
+      (!recentOnly ||
+        library.projects.some(
+          (project) => project.origin?.templateId === template.id,
+        )) &&
+      (!savedOnly || library.favourites.includes(template.id)),
   );
 
   return (
@@ -52,16 +58,28 @@ export default function Discover() {
           thoughtfully planned film. Start with a story. Make it yours.
         </Text>
         <View style={layout.row}>
-          <Button onPress={() => router.push("/new")}>
-            ＋ Create your story
+          <Button
+            onPress={() =>
+              router.push({ pathname: "/new", params: { mode: "story" } })
+            }
+          >
+            Tell my story
           </Button>
           <Button
             secondary
             onPress={() =>
-              router.push({ pathname: "/new", params: { mode: "memory" } })
+              router.push({ pathname: "/new", params: { mode: "business" } })
             }
           >
-            Guide me through a memory ↗
+            Promote my business
+          </Button>
+          <Button
+            secondary
+            onPress={() =>
+              router.push({ pathname: "/new", params: { mode: "document" } })
+            }
+          >
+            Create from a document
           </Button>
         </View>
       </View>
@@ -77,11 +95,7 @@ export default function Discover() {
           },
         ]}
       >
-        {[
-          "01  Find your spark",
-          "02  Make it personal",
-          "03  Shape every scene",
-        ].map((label) => (
+        {["01  Story", "02  People", "03  Preview", "04  Film"].map((label) => (
           <Text key={label} style={{ color: colors.muted, fontSize: 15 }}>
             {label}
           </Text>
@@ -120,7 +134,35 @@ export default function Discover() {
         >
           ♡ Saved
         </Chip>
+        <Chip
+          selected={recentOnly}
+          onPress={() => setRecentOnly((value) => !value)}
+        >
+          Recently used
+        </Chip>
       </View>
+      <Choice
+        label="Region"
+        values={["Any region", "Kerala", "India"]}
+        value={region}
+        onChange={setRegion}
+      />
+      <Choice
+        label="Visual style"
+        values={["Any style", "Cinematic", "Illustration", "Documentary"]}
+        value={style}
+        onChange={setStyle}
+      />
+      <Choice
+        label="Planned duration"
+        values={["Any length", "Under 30 sec", "30 sec or more"]}
+        value={duration}
+        onChange={setDuration}
+      />
+      <Text style={layout.muted}>
+        All samples can be planned in English, Hindi, Marathi or Malayalam.
+        Generated narration and regional cultural review are not verified.
+      </Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 20 }}>
         {filtered.map((template) => (
           <TemplateCard
@@ -143,6 +185,10 @@ export default function Discover() {
               setQuery("");
               setCategory("All stories");
               setSavedOnly(false);
+              setRecentOnly(false);
+              setRegion("Any region");
+              setStyle("Any style");
+              setDuration("Any length");
             }}
           >
             Clear filters

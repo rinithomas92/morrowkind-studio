@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { Project, Story } from "../../domain/models";
 import { storySchema } from "../../domain/models";
 import { useStudio } from "../../state/StudioProvider";
+import { checkpoint } from "../../domain/projects";
+import { randomUUID } from "expo-crypto";
 
 export function useProjectEditor(project: Project) {
   const { putProject } = useStudio();
@@ -10,13 +12,21 @@ export function useProjectEditor(project: Project) {
   const [error, setError] = useState<string | null>(null);
   const replace = (story: Story) =>
     putProject({ ...project, story, updatedAt: new Date().toISOString() });
-  const change = (operation: (story: Story) => Story) => {
+  const change = (
+    operation: (story: Story) => Story,
+    preserveVersion = false,
+  ) => {
     try {
       const story = storySchema.parse(operation(project.story));
+      // A changed plan is never authorised by an approval of an earlier scope.
+      story.planApproval = undefined;
       setPast((items) => [...items.slice(-49), project.story]);
       setFuture([]);
       setError(null);
-      replace(story);
+      if (preserveVersion) {
+        const now = new Date().toISOString();
+        putProject({ ...checkpoint(project, randomUUID(), now), story });
+      } else replace(story);
     } catch (cause) {
       setError(
         cause instanceof Error && !("issues" in cause)

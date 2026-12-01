@@ -4,12 +4,14 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
-    "expo": "~58.0.26",
+    "expo": "~58.1.0",
     "expo-constants": "~58.0.16",
-    "expo-crypto": "~58.0.8",
+    "expo-crypto": "~58.0.9",
+    "expo-document-picker": "~58.0.5",
     "expo-linking": "~58.0.17",
-    "expo-router": "~58.0.32",
+    "expo-router": "~58.0.33",
     "expo-status-bar": "~58.0.5",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
@@ -27,6 +29,10 @@
     "vitest": "^4.1.12"
   },
   "scripts": {
+    "postinstall": "node scripts/prepare-pdf.cjs",
+    "prestart": "node scripts/prepare-pdf.cjs",
+    "preweb": "node scripts/prepare-pdf.cjs",
+    "build:web": "node scripts/prepare-pdf.cjs && expo export --platform web",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
@@ -37,6 +43,8 @@
     "format": "prettier --write src tests",
     "format:check": "prettier --check src tests"
   },
-  "engines": { "node": "^22.13.0 || ^24.3.0 || >=26.0.0" },
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  },
   "private": true
 }

@@ -23,4 +23,4 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npx expo install --check
-      - run: npx expo export --platform web
+      - run: npm run build:web

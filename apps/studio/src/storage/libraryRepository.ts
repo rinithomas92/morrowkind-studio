@@ -6,6 +6,7 @@ export const emptyLibrary: Library = {
   schemaVersion: 1,
   projects: [],
   favourites: [],
+  presets: [],
 };
 export interface LibraryRepository {
   load(): Promise<Library>;

@@ -2,6 +2,7 @@ node_modules/
 .expo/
 dist/
 dist-native/
+apps/studio/public/pdfjs/
 tmp/
 test-results/
 .env*

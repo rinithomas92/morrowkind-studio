@@ -5,9 +5,11 @@ import { useStudio } from "../state/StudioProvider";
 import { Screen } from "../ui/Screen";
 import { Button, Notice } from "../ui/components";
 import { layout } from "../ui/theme";
+import { randomUUID } from "expo-crypto";
+import { createFromPreset } from "../domain/projects";
 
 export default function Projects() {
-  const { library, deleteProject } = useStudio();
+  const { library, deleteProject, putProject, deletePreset } = useStudio();
   const [deleting, setDeleting] = useState<string | null>(null);
   return (
     <Screen>
@@ -75,6 +77,57 @@ export default function Projects() {
                   Keep story
                 </Button>
               </View>
+            </View>
+          ) : null}
+        </View>
+      ))}
+      <Text style={layout.heading}>My personal templates</Text>
+      <Text style={layout.muted}>
+        Reusable copies saved on this device. They are not part of the reviewed
+        public catalogue. Deleting a story does not delete copies saved here.
+      </Text>
+      {library.presets.map((preset) => (
+        <View key={preset.id} style={layout.card}>
+          <Text style={layout.heading}>{preset.story.title}</Text>
+          <Text style={layout.muted}>
+            {preset.story.scenes.length} scenes · Personal template
+          </Text>
+          <Button
+            onPress={() => {
+              const project = createFromPreset(
+                randomUUID(),
+                new Date().toISOString(),
+                preset,
+              );
+              putProject(project);
+              router.push({
+                pathname: "/project/[id]",
+                params: { id: project.id },
+              });
+            }}
+          >
+            Create story from personal template
+          </Button>
+          <Button secondary onPress={() => setDeleting(preset.id)}>
+            Delete personal template
+          </Button>
+          {deleting === preset.id ? (
+            <View style={layout.stack}>
+              <Notice>
+                Delete this saved template, including its copied source text and
+                people notes?
+              </Notice>
+              <Button
+                onPress={() => {
+                  deletePreset(preset.id);
+                  setDeleting(null);
+                }}
+              >
+                Confirm template deletion
+              </Button>
+              <Button secondary onPress={() => setDeleting(null)}>
+                Keep template
+              </Button>
             </View>
           ) : null}
         </View>

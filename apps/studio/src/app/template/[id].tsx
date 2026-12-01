@@ -61,6 +61,13 @@ export default function TemplateDetail() {
         </View>
       ))}
       <Notice>{template.story.continuity}</Notice>
+      <Notice>
+        Planning sample; generation testing and regional review are pending.
+        Required input: your intended story and review of personal details.
+        Optional input: character names, location, wardrobe and narration. Use
+        only references you have permission to use. No reference media is
+        uploaded in this preview. Production cost requires a measured quote.
+      </Notice>
     </Screen>
   );
 }

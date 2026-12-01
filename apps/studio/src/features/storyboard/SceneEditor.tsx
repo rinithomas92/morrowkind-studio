@@ -119,7 +119,7 @@ export function SceneEditor({
         >
           Move down
         </Button>
-        <Button secondary disabled={count >= 30} onPress={onDuplicate}>
+        <Button secondary disabled={count >= 600} onPress={onDuplicate}>
           Duplicate
         </Button>
         <Button secondary disabled={scene.approved} onPress={onRemove}>

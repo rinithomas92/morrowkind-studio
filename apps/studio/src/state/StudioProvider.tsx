@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { Library, Project } from "../domain/models";
+import type { Library, Project, Preset } from "../domain/models";
 import {
   emptyLibrary,
   localLibraryRepository,
@@ -22,6 +22,8 @@ type StudioContext = {
   putProject(project: Project): void;
   deleteProject(id: string): void;
   toggleFavourite(id: string): void;
+  savePreset(preset: Preset): void;
+  deletePreset(id: string): void;
   retry(): void;
 };
 const Context = createContext<StudioContext | null>(null);
@@ -140,6 +142,19 @@ export function StudioProvider({
         putProject,
         deleteProject,
         toggleFavourite,
+        savePreset: (preset) =>
+          mutate((value) => ({
+            ...value,
+            presets: [
+              preset,
+              ...value.presets.filter((item) => item.id !== preset.id),
+            ].slice(0, 50),
+          })),
+        deletePreset: (id) =>
+          mutate((value) => ({
+            ...value,
+            presets: value.presets.filter((item) => item.id !== id),
+          })),
         retry: () => setRetryCount((value) => value + 1),
       }}
     >
