@@ -66,6 +66,12 @@ export function Screen({ children }: { children: ReactNode }) {
             </View>
             <View style={layout.row}>
               <Chip
+                selected={path === "/social"}
+                onPress={() => router.navigate("/social")}
+              >
+                Social studio
+              </Chip>
+              <Chip
                 selected={path === "/"}
                 onPress={() => router.navigate("/")}
               >
@@ -124,8 +130,8 @@ export function Screen({ children }: { children: ReactNode }) {
               MADE FOR THE STORIES THAT MATTER.
             </Text>
             <Text style={layout.muted}>
-              Local preview · Drafts stay on this device. Accounts, cloud backup
-              and film production are not connected.
+              Drafts stay on this device. Social studio can connect to your
+              local AI server. Accounts and cloud backup are not connected.
             </Text>
           </View>
         </View>

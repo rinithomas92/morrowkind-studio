@@ -2,7 +2,7 @@
 
 A React Native + Expo + TypeScript implementation of the planning workflows in **Morrowkind Complete Product Requirements v1.0, 29 November 2026**. The same application targets iOS, Android and web using Expo Router and React Native Web.
 
-This is a working local prototype, **not the complete commercial launch**. It does not generate video, accept payment or provide private cloud accounts.
+This is a working local prototype, **not the complete commercial launch**. Social studio supports OpenAI script generation and individual Grok video shots through an optional local server. It does not assemble final films, accept payment or provide private cloud accounts. See [Social studio setup and limitations](docs/social-studio.md).
 
 ## Run
 
@@ -25,6 +25,9 @@ npm run build:web
 ```
 
 ## Included
+
+- Social studio for holistic wellness and personal storytelling: alternative hooks, timed narration, overlays, visual directions, captions, editorial checks, script approval and a saved local draft.
+- Server-side OpenAI scripting and asynchronous Grok shot generation, authenticated local access, durable request history, request-count limits and explicit paid-call controls. Requires your API credentials; live generation is not verified without them.
 
 - Three entry points: Tell my story, Promote my business, Create from a document.
 - Story → People → Preview → Film, with simple cards and an optional advanced shot editor.
@@ -68,7 +71,7 @@ PDF processing stays in the browser. The original PDF is not retained, but extra
 
 ## Remaining launch work
 
-Accounts and access controls, media recording/uploads and protected storage, OCR, cloud drafts and collaboration, 1,000 reviewed templates, live GPT/Grok adapters, generated sample approval, cost estimation and enforced concurrent budgets, resumable jobs, orders/payment/refunds, FFmpeg assembly, final-film QA, downloads/sharing, production administration and native-device accessibility testing. The local planner splits existing text; it does not claim to write an AI screenplay. The ₹999/hour figure is a research target, not an offer. See [requirements](docs/requirements.md) and [architecture](docs/architecture.md).
+Accounts and access controls, media recording/uploads and protected storage, OCR, cloud drafts and collaboration, 1,000 reviewed templates, generated sample approval, cost estimation and enforced currency budgets, cloud job orchestration, orders/payment/refunds, FFmpeg assembly, final-film QA, production administration and native-device accessibility testing. The original story planner splits existing text; AI scripting is available separately in Social studio. The ₹999/hour figure is a research target, not an offer. See [requirements](docs/requirements.md) and [architecture](docs/architecture.md).
 
 Dependency selection follows the [Expo SDK 58 reference](https://docs.expo.dev/versions/v58.0.0/) and [Expo Router installation](https://docs.expo.dev/router/installation/).
 
